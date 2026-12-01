@@ -1,7 +1,6 @@
 # Harvester GPU Exporter
 
-A lightweight Go-based Prometheus exporter for NVIDIA GPU, MIG and vGPU monitoring on **SUSE Virtualization (Harvester)**. I
-**Release:** `v0.3.0-rc.1` · **Image:** 8.88 MB (measured compressed size, linux/amd64)
+A lightweight Go-based Prometheus exporter for NVIDIA GPU, MIG and vGPU monitoring on **SUSE Virtualization (Harvester)**. 
 
 ## Features
 
