@@ -77,6 +77,7 @@ Open **Metrics → Explore**, select a current time range, and use these PromQL 
 | vGPU memory (GiB) | `harvester_vgpu_memory_used_bytes / 1024^3` |
 | Inventory health | `harvester_gpu_mig_inventory_up` |
 
+<img width="2514" height="1187" alt="image" src="https://github.com/user-attachments/assets/0b797791-789f-43e4-ac02-3add9c0a8e49" />
 
 Use StatChart for capacity and TimeSeriesChart for performance. Scope queries to the intended cluster and check collection health before interpreting capacity totals. The exporter complements the StackPack; automatic VM metric bindings are not included.
 
