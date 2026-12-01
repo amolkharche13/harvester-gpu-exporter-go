@@ -1,7 +1,6 @@
 # Harvester GPU Exporter
 
-A lightweight Go-based Prometheus exporter for NVIDIA GPU, MIG and vGPU monitoring on **SUSE Virtualization (Harvester)**. It complements the existing SUSE Virtualization StackPack in SUSE Observability.
-
+A lightweight Go-based Prometheus exporter for NVIDIA GPU, MIG and vGPU monitoring on **SUSE Virtualization (Harvester)**. I
 **Release:** `v0.3.0-rc.1` · **Image:** 8.88 MB (measured compressed size, linux/amd64)
 
 ## Features
@@ -18,11 +17,9 @@ No Helm, NVIDIA GPU Operator, DCGM or standalone Prometheus server is required f
 
 - Harvester management cluster access with permission to create Kubernetes resources and RBAC.
 - NVIDIA Driver Toolkit installed, with MIG/vGPU already configured for the desired monitoring.
-- Access to the published GHCR container image.
-- Existing ServiceMonitor and PodMonitor CRDs.
 - For SUSE Observability: connected agent, OpenTelemetry Prometheus scraping enabled, and the existing SUSE Virtualization StackPack for VM topology.
 
-Merge the following into your existing agent values if scraping is not already enabled:
+Merge the following into your existing suse observability agent values if scraping is not already enabled:
 
 ```yaml
 otel:
@@ -81,6 +78,10 @@ Open **Metrics → Explore**, select a current time range, and use these PromQL 
 | vGPU memory (GiB) | `harvester_vgpu_memory_used_bytes / 1024^3` |
 | Inventory health | `harvester_gpu_mig_inventory_up` |
 
+
+<img width="2453" height="1085" alt="image" src="https://github.com/user-attachments/assets/f0730b61-f3ed-4b8e-b84a-ba084069ffbe" />
+
+
 Use StatChart for capacity and TimeSeriesChart for performance. Scope queries to the intended cluster and check collection health before interpreting capacity totals. The exporter complements the StackPack; automatic VM metric bindings are not included.
 
 ## Upgrade / Uninstall
@@ -95,4 +96,4 @@ The delete command uninstalls the exporter and its dedicated namespace.
 
 ## Validation and limitations
 
-Validated on NVIDIA RTX PRO 6000 Blackwell Server Edition with host driver 595.71.03. Other GPU models, older Harvester versions, multi-node operation and fractional MIG time-slicing telemetry require further validation. Free MIG means no active vGPU, not guaranteed schedulable capacity. The exporter requires security-sensitive `pods/exec` access to the driver namespace; review RBAC before production use.
+Validated on NVIDIA RTX PRO 6000 Blackwell Server Edition with host driver 595.71.03. Other GPU models, older Harvester versions, multi-node operation and fractional MIG time-slicing telemetry require further validation. Free MIG means no active vGPU, not guaranteed schedulable capacity.
