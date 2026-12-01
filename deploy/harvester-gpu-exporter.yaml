@@ -62,7 +62,8 @@ spec:
           type: RuntimeDefault
       containers:
       - name: exporter
-        image: ghcr.io/amolkharche13/harvester-gpu-exporter:v0.3.0-rc.1
+        image: ghcr.io/amolkharche13/harvester-gpu-exporter-go:v0.3.0-rc.1
+        imagePullPolicy: IfNotPresent
         env:
         - name: BIND_ADDRESS
           value: "0.0.0.0"
@@ -112,3 +113,22 @@ spec:
   - name: metrics
     port: 9835
     targetPort: metrics
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: harvester-gpu-exporter
+  namespace: harvester-gpu-monitoring
+  labels:
+    observability.suse.com/agent: scrape
+spec:
+  selector:
+    matchLabels:
+      app: harvester-gpu-exporter
+  endpoints:
+  - port: metrics
+    path: /metrics
+    interval: 15s
+    scrapeTimeout: 10s
+    honorLabels: true
+
