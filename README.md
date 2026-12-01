@@ -27,10 +27,17 @@ Merge the following into your existing agent values if scraping is not already e
 ```yaml
 otel:
   enabled: true
+
   prometheusScraping:
     enabled: true
     monitorCrds:
       enabled: false
+
+  k8sResourceCollector:
+    enabled: true
+    integrations:
+      suseVirtualization: true
+      rancher: true
 ```
 
 See the [SUSE Virtualization integration guide](https://documentation.suse.com/en-us/cloudnative/suse-observability/latest/en/use/suse/suse-virtualization.html).
