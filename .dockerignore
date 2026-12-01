@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+*.log
+*.zip
+.env
+.kube
+exporter.py
+requirements.txt
+test_exporter.py
+harvester-gpu-exporter
+deploy
+README.md
