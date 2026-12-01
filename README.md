@@ -78,9 +78,6 @@ Open **Metrics → Explore**, select a current time range, and use these PromQL 
 | Inventory health | `harvester_gpu_mig_inventory_up` |
 
 
-<img width="2453" height="1085" alt="image" src="https://github.com/user-attachments/assets/f0730b61-f3ed-4b8e-b84a-ba084069ffbe" />
-
-
 Use StatChart for capacity and TimeSeriesChart for performance. Scope queries to the intended cluster and check collection health before interpreting capacity totals. The exporter complements the StackPack; automatic VM metric bindings are not included.
 
 ## Upgrade / Uninstall
